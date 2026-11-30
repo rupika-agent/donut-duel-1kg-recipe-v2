@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const lines: string[] = [
   "1 kg High-Protein Donuts — about 24.",
@@ -24,6 +24,4 @@ if (text.length < 1 || text.length > 1000) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", text, "utf8");
-chmodSync("/output/entry.txt", 0o644);
-chmodSync("/output", 0o755);
 console.log(`chars: ${text.length}`);
